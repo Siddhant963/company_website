@@ -94,6 +94,19 @@ const PORTFOLIO_PROJECTS = [
     imageAlt: 'EduPortal LMS showing a corporate e-learning catalog',
     tags: ['React', 'Node.js', 'AWS'],
   },
+  {
+    id: 7,
+    categories: ['All', 'App Dev', 'Web Dev'],
+    badge: 'E-COMMERCE',
+    badgeCls: 'text-electric-blue bg-electric-blue/10',
+    title: 'TrustFolio',
+    description:
+      'A smart deal-discovery platform (web + app) that scrapes Flipkart, Croma, and Amazon in real time to surface the best electronics deals within a buyer’s budget.',
+    logo: true,
+    logoIcon: 'verified_user',
+    tags: ['Web Scraping', 'React Native', 'Price Comparison'],
+    externalUrl: 'https://trustfolio.in/',
+  },
 ];
 
 export default function OurWorkClient() {
@@ -213,12 +226,25 @@ export default function OurWorkClient() {
                 >
                   {/* Thumbnail */}
                   <div className="relative h-64 overflow-hidden bg-surface-container">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    {project.logo ? (
+                      <div className="w-full h-full flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-electric-blue to-primary transition-transform duration-500 group-hover:scale-105">
+                        <div className="w-20 h-20 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center">
+                          <span className="material-symbols-outlined text-white text-5xl">
+                            {project.logoIcon}
+                          </span>
+                        </div>
+                        <span className="text-white font-h3 text-h3 font-bold tracking-wide">
+                          {project.title}
+                        </span>
+                      </div>
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
                   </div>
 
                   {/* Body */}
@@ -247,13 +273,25 @@ export default function OurWorkClient() {
                     </div>
 
                     <div className="mt-auto">
-                      <Link
-                        href="/our-work"
-                        className="text-primary font-semibold text-label-sm inline-flex items-center group-hover:underline"
-                      >
-                        View Case Study
-                        <span className="material-symbols-outlined text-[18px] ml-1">open_in_new</span>
-                      </Link>
+                      {project.externalUrl ? (
+                        <a
+                          href={project.externalUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-primary font-semibold text-label-sm inline-flex items-center group-hover:underline"
+                        >
+                          Visit Website
+                          <span className="material-symbols-outlined text-[18px] ml-1">open_in_new</span>
+                        </a>
+                      ) : (
+                        <Link
+                          href="/our-work"
+                          className="text-primary font-semibold text-label-sm inline-flex items-center group-hover:underline"
+                        >
+                          View Case Study
+                          <span className="material-symbols-outlined text-[18px] ml-1">open_in_new</span>
+                        </Link>
+                      )}
                     </div>
                   </div>
                 </article>
