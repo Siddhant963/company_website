@@ -1,3 +1,4 @@
+import VisitTracker from "@/components/VisitTracker";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
@@ -191,6 +192,7 @@ export default function RootLayout({
         <main className="mt-navbar-height">{children}</main>
         <Footer />
         <Analytics />
+        <VisitTracker />
       </body>
     </html>
   );

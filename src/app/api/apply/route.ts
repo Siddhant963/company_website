@@ -1,23 +1,12 @@
 import { NextRequest } from 'next/server';
-
-// CAREERS_WEBHOOK_URL must point to a Google Apps Script web-app deployment.
-//
-// The Apps Script should:
-//   1. Append a row to a "Careers Applications" sheet
-//      (columns: Timestamp, Name, Email, Phone, Position, Cover Note)
-//   2. Call MailApp.sendEmail() to forward the application to
-//      siddhyatechnology@gmail.com with the resume as an attachment.
-//
-// See the Google Apps Script template in .env.local.example for the full script.
+import { randomUUID } from 'node:crypto';
+import { db } from '@/lib/db';
+import { clip, requestInfo } from '@/lib/request-info';
 
 const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+const ALLOWED_EXT = ['pdf', 'doc', 'docx'];
 
 export async function POST(request: NextRequest) {
-  const webhookUrl = process.env.CAREERS_WEBHOOK_URL ?? process.env.GOOGLE_SHEET_WEBHOOK_URL;
-  if (!webhookUrl) {
-    return Response.json({ error: 'Server not configured' }, { status: 500 });
-  }
-
   let formData: FormData;
   try {
     formData = await request.formData();
@@ -25,56 +14,51 @@ export async function POST(request: NextRequest) {
     return Response.json({ error: 'Invalid form data' }, { status: 400 });
   }
 
-  const name = (formData.get('fullName') as string | null)?.trim() ?? '';
-  const email = (formData.get('email') as string | null)?.trim() ?? '';
-  const phone = (formData.get('phone') as string | null)?.trim() ?? '';
-  const position = (formData.get('position') as string | null)?.trim() ?? '';
-  const coverNote = (formData.get('coverNote') as string | null)?.trim() ?? '';
+  const name = clip(formData.get('fullName'), 200);
+  const email = clip(formData.get('email'), 200);
+  const phone = clip(formData.get('phone'), 50);
+  const position = clip(formData.get('position'), 200);
+  const coverNote = clip(formData.get('coverNote'), 5000);
 
-  if (!name || !email || !phone || !position) {
+  if (!name || !phone || !position || !/^\S+@\S+\.\S+$/.test(email)) {
     return Response.json({ error: 'Missing required fields' }, { status: 400 });
   }
 
-  // Convert resume to base64 so the Apps Script can attach it to the email.
-  let resumeBase64 = '';
-  let resumeFileName = '';
-  const resumeFile = formData.get('resume');
-  if (resumeFile instanceof File && resumeFile.size > 0) {
-    if (resumeFile.size > MAX_FILE_BYTES) {
+  let resumePath: string | null = null;
+  let resumeName: string | null = null;
+  const file = formData.get('resume');
+  if (file instanceof File && file.size > 0) {
+    if (file.size > MAX_FILE_BYTES) {
       return Response.json({ error: 'Resume must be under 5 MB' }, { status: 400 });
     }
-    const buffer = await resumeFile.arrayBuffer();
-    resumeBase64 = Buffer.from(buffer).toString('base64');
-    resumeFileName = resumeFile.name;
-  }
-
-  const payload = {
-    source: 'careers',
-    timestamp: new Date().toISOString(),
-    name,
-    email,
-    phone,
-    position,
-    coverNote,
-    resumeBase64,
-    resumeFileName,
-  };
-
-  try {
-    const res = await fetch(webhookUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    if (!res.ok) {
-      console.error('Webhook responded', res.status, await res.text());
-      return Response.json({ error: 'Failed to save application' }, { status: 502 });
+    const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+    if (!ALLOWED_EXT.includes(ext)) {
+      return Response.json({ error: 'Resume must be PDF, DOC or DOCX' }, { status: 400 });
     }
-
-    return Response.json({ success: true });
-  } catch (err) {
-    console.error('Webhook fetch error', err);
-    return Response.json({ error: 'Could not reach webhook' }, { status: 502 });
+    resumePath = `${new Date().toISOString().slice(0, 10)}/${randomUUID()}.${ext}`;
+    resumeName = file.name.slice(0, 200);
+    const { error: upErr } = await db()
+      .storage.from('resumes')
+      .upload(resumePath, await file.arrayBuffer(), { contentType: file.type || undefined });
+    if (upErr) {
+      console.error('resume upload failed', upErr);
+      return Response.json({ error: 'Failed to upload resume' }, { status: 500 });
+    }
   }
+
+  const { ip, country, region, city } = requestInfo(request);
+  const geo = { ip, country, region, city };
+  const { error } = await db().from('applications').insert({
+    name, email, phone, position,
+    cover_note: coverNote,
+    resume_path: resumePath,
+    resume_name: resumeName,
+    ...geo,
+  });
+  if (error) {
+    console.error('applications insert failed', error);
+    return Response.json({ error: 'Failed to save application' }, { status: 500 });
+  }
+
+  return Response.json({ success: true });
 }
