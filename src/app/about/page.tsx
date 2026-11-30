@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "trusted IT company Jabalpur",
     "IT company founded Jabalpur",
   ],
-  alternates: { canonical: "https://siddhyatechnology.in/about" },
+  alternates: { canonical: "https://www.siddhyatechnology.in/about" },
 };
 
 const SERVICES = [
@@ -78,7 +78,7 @@ const TECH_STACK = [
 const INFO_CARDS = [
   { icon: "calendar_month", label: "Founded", value: "June 2026" },
   { icon: "location_on", label: "Headquarters", value: "H.No. 11, Barela, Jabalpur, MP" },
-  { icon: "call", label: "Phone", value: "+91 6265004675" },
+  { icon: "call", label: "Phone", value: "+91 7746942877" },
   { icon: "mail", label: "Email", value: "siddhyatechnology@gmail.com" },
 ];
 

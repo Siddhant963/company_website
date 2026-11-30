@@ -54,3 +54,9 @@ alter table visits enable row level security;
 insert into storage.buckets (id, name, public)
 values ('resumes', 'resumes', false)
 on conflict (id) do nothing;
+
+-- Let the server (service_role) read/write the tables. Run this if you see
+-- "permission denied for table ..." errors.
+grant usage on schema public to service_role;
+grant all on table public.contacts, public.applications, public.visits to service_role;
+grant usage, select on all sequences in schema public to service_role;

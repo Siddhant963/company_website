@@ -5,8 +5,9 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import TopNavBar from "@/components/TopNavBar";
 import Footer from "@/components/Footer";
+import { MARKETS } from "@/lib/markets";
 
-const SITE_URL = "https://siddhyatechnology.in";
+const SITE_URL = "https://www.siddhyatechnology.in";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,11 +18,11 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Siddhya Technology | #1 IT Company in Jabalpur, Madhya Pradesh",
-    template: "%s | Siddhya Technology - Jabalpur",
+    default: "Siddhya Technology | Software Development Company in India",
+    template: "%s | Siddhya Technology",
   },
   description:
-    "Siddhya Technology is Jabalpur's leading IT company offering Custom Software Development, Mobile Apps, ERPNext Implementation, Digital Marketing & Cloud Solutions. Serving businesses across Madhya Pradesh and Pan-India.",
+    "Siddhya Technology is a software company in Jabalpur, India offering custom software, mobile apps, ERPNext, digital marketing and cloud solutions to businesses in India and abroad.",
   keywords: [
     "IT company Jabalpur",
     "tech company Jabalpur",
@@ -58,27 +59,18 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_IN",
+    locale: "en_US",
     url: SITE_URL,
     siteName: "Siddhya Technology",
-    title: "Siddhya Technology | #1 IT Company in Jabalpur, Madhya Pradesh",
+    title: "Siddhya Technology | Software Development Company in India",
     description:
-      "Jabalpur's leading IT company - Custom Software, Mobile Apps, ERPNext, Digital Marketing & Cloud Solutions. 50+ projects delivered across India.",
-    images: [
-      {
-        url: "/screen.png",
-        width: 1200,
-        height: 630,
-        alt: "Siddhya Technology - IT Company in Jabalpur, Madhya Pradesh",
-      },
-    ],
+      "Custom software, mobile apps, ERPNext, digital marketing and cloud solutions from an India-based team.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Siddhya Technology | IT Company in Jabalpur, MP",
+    title: "Siddhya Technology | Software Development Company in India",
     description:
-      "Jabalpur's leading IT company - Software Development, ERPNext, Digital Marketing & Cloud. 50+ projects delivered Pan-India.",
-    images: ["/screen.png"],
+      "Software development, ERPNext, digital marketing and cloud from an India-based team.",
     creator: "@siddhyatech",
   },
   alternates: {
@@ -109,8 +101,15 @@ const organizationSchema = {
         "https://www.linkedin.com/company/siddhya-technology-pvt-ltd/",
       ],
       description:
-        "Jabalpur's leading IT company offering Custom Software Development, Mobile Apps, ERPNext Implementation, Digital Marketing & Cloud Solutions.",
-      telephone: "+91-6265004675",
+        "Software company in Jabalpur, India offering custom software, mobile apps, ERPNext implementation, digital marketing and cloud solutions.",
+      telephone: "+91-7746942877",
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        telephone: "+91-7746942877",
+        email: "siddhyatechnology@gmail.com",
+        availableLanguage: ["English", "Hindi"],
+      },
       email: "siddhyatechnology@gmail.com",
       address: {
         "@type": "PostalAddress",
@@ -129,6 +128,7 @@ const organizationSchema = {
         { "@type": "City", name: "Jabalpur" },
         { "@type": "State", name: "Madhya Pradesh" },
         { "@type": "Country", name: "India" },
+        ...MARKETS.filter((m) => m.country).map((m) => ({ "@type": "Country", name: m.country })),
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -151,7 +151,7 @@ const organizationSchema = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: "Siddhya Technology",
-      description: "Jabalpur's leading IT company",
+      description: "Software development company in Jabalpur, India",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],

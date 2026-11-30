@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     "software engineer jobs Jabalpur",
     "careers Siddhya Technology",
   ],
-  alternates: { canonical: "https://siddhyatechnology.in/careers" },
+  alternates: { canonical: "https://www.siddhyatechnology.in/careers" },
 };
 
 export default function CareersPage() {

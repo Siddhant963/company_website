@@ -93,7 +93,7 @@ export default function ContactForm() {
           <label className="font-label-sm text-label-sm text-on-surface-variant block" htmlFor="cf-phone">
             Phone
           </label>
-          <input id="cf-phone" name="phone" className={inputCls} placeholder="+91 6265004675" type="tel" />
+          <input id="cf-phone" name="phone" className={inputCls} placeholder="+91 7746942877" type="tel" />
         </div>
 
         {/* Service */}

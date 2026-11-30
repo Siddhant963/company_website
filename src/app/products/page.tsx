@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "enterprise software MP",
     "homegrown software company Jabalpur",
   ],
-  alternates: { canonical: "https://siddhyatechnology.in/products" },
+  alternates: { canonical: "https://www.siddhyatechnology.in/products" },
 };
 
 /* ''' Data ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''' */

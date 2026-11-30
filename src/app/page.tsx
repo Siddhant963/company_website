@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Siddhya Technology | #1 IT Company in Jabalpur, Madhya Pradesh",
+  title: { absolute: "Software Development Company in India | Siddhya Technology" },
   description:
-    "Siddhya Technology is Jabalpur's #1 IT company. We deliver Custom Software Development, Mobile Apps, ERPNext ERP, Digital Marketing, Cloud Solutions & AI/ML services across Madhya Pradesh and India.",
+    "Siddhya Technology is a software company in Jabalpur, India building custom software, web and mobile apps, ERPNext, cloud and AI solutions for businesses worldwide.",
   keywords: [
     "IT company Jabalpur",
     "tech company Jabalpur",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     "software company MP",
     "Siddhya Technology Jabalpur",
   ],
-  alternates: { canonical: "https://siddhyatechnology.in" },
+  alternates: { canonical: "https://www.siddhyatechnology.in" },
 };
 
 const HERO_STATS = [
@@ -182,7 +182,7 @@ export default function Home() {
           {/* Left Content */}
           <div className="w-full md:w-[55%] space-y-6 md:space-y-8">
             <h1 className="font-h1 text-h1-mobile lg:text-h1 text-surface-container-lowest leading-tight">
-              Complete IT Solutions "” From Idea to Launch
+              Complete IT Solutions — From Idea to Launch
             </h1>
             <p className="text-surface-container-lowest/80 text-body-md md:text-body-lg font-body-md max-w-xl">
               Empowering businesses with enterprise-grade Software Development,
@@ -525,7 +525,7 @@ export default function Home() {
                 <span className="material-symbols-outlined">mail</span>
                 Send an Inquiry
               </Link>
-              <a href="https://wa.me/916265004675" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto bg-[#25D366] text-white px-8 md:px-10 py-4 rounded-xl font-bold text-body-md md:text-body-lg shadow-xl hover:brightness-105 transition-all flex items-center justify-center gap-3">
+              <a href="https://wa.me/917746942877" target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto bg-[#25D366] text-white px-8 md:px-10 py-4 rounded-xl font-bold text-body-md md:text-body-lg shadow-xl hover:brightness-105 transition-all flex items-center justify-center gap-3">
                 <span className="material-symbols-outlined">chat</span>
                 WhatsApp Us
               </a>

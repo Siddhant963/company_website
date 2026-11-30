@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MARKETS } from "@/lib/markets";
 
 const SERVICE_LINKS = [
   { label: "Web Development", href: "/services" },
@@ -28,7 +29,7 @@ export default function Footer() {
             />
           </Link>
           <a
-            href="https://wa.me/916265004675"
+            href="https://wa.me/917746942877"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 bg-[#25D366] text-white px-4 py-2 rounded-lg text-body-md font-semibold hover:brightness-110 transition-all"
@@ -97,9 +98,9 @@ export default function Footer() {
             <br />
             <a
               className="hover:text-white transition-colors block mt-2"
-              href="tel:+916265004675"
+              href="tel:+917746942877"
             >
-              +91 6265004675
+              +91 7746942877
             </a>
             <a
               className="hover:text-white transition-colors block"
@@ -110,7 +111,14 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <div className="max-w-max-width mx-auto px-margin-desktop mt-12 pt-8 border-t border-surface-container-lowest/10">
+      <nav aria-label="Countries we serve" className="max-w-max-width mx-auto px-margin-desktop mt-10 flex flex-wrap gap-x-6 gap-y-2 text-label-sm font-label-sm text-surface-container-lowest/70">
+        {MARKETS.map((m) => (
+          <Link key={m.slug} href={`/${m.slug}`} hrefLang={m.hreflang} lang={m.hreflang} className="hover:text-white transition-colors">
+            {m.linkLabel}
+          </Link>
+        ))}
+      </nav>
+      <div className="max-w-max-width mx-auto px-margin-desktop mt-6 pt-8 border-t border-surface-container-lowest/10">
         <div className="text-surface-container-lowest/50 text-label-sm font-label-sm">
           © 2024 Siddhya Technology. All rights reserved.
         </div>

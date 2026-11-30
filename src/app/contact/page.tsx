@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import ContactForm from '@/components/ContactForm';
 
 export const metadata: Metadata = {
-  title: "Contact Us  -  IT Company in Jabalpur | +91 6265004675",
+  title: "Contact Us | Phone & WhatsApp +91 7746942877",
   description:
-    "Contact Siddhya Technology  -  Jabalpur's leading IT company. Call +91 6265004675 or email siddhyatechnology@gmail.com for software development, ERPNext, digital marketing & cloud consultations.",
+    "Contact Siddhya Technology  -  Jabalpur's leading IT company. Call +91 7746942877 or email siddhyatechnology@gmail.com for software development, ERPNext, digital marketing & cloud consultations.",
   keywords: [
     "contact IT company Jabalpur",
     "software company contact Jabalpur",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "hire IT company Jabalpur",
     "ERP consultation MP",
   ],
-  alternates: { canonical: "https://siddhyatechnology.in/contact" },
+  alternates: { canonical: "https://www.siddhyatechnology.in/contact" },
 };
 
 export default function ContactPage() {
@@ -115,7 +115,7 @@ export default function ContactPage() {
                       <p className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">
                         Phone
                       </p>
-                      <p className="font-body-md text-body-md">+91 6265004675</p>
+                      <p className="font-body-md text-body-md">+91 7746942877</p>
                     </div>
                   </div>
 
@@ -151,7 +151,7 @@ export default function ContactPage() {
                 {/* Action row */}
                 <div className="pt-6 border-t border-outline-variant flex flex-col sm:flex-row gap-4">
                   <a
-                    href="https://wa.me/917614012000"
+                    href="https://wa.me/917746942877"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 flex items-center justify-center gap-2 bg-[#25D366] text-white px-6 py-3 rounded-lg font-bold hover:shadow-lg transition-all hover:-translate-y-0.5"

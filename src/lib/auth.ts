@@ -36,7 +36,11 @@ export async function verifySessionToken(token: string | undefined): Promise<boo
   if (!token) return false;
   const [exp, sig] = token.split('.');
   if (!exp || !sig || Number(exp) < Date.now() / 1000) return false;
-  return safeEqual(sig, await hmac(exp));
+  try {
+    return safeEqual(sig, await hmac(exp));
+  } catch {
+    return false; // secret not configured
+  }
 }
 
 export async function passwordMatches(input: string): Promise<boolean> {

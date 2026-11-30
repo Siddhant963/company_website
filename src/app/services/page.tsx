@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ServicesClient from "./ServicesClient";
 
 export const metadata: Metadata = {
-  title: "IT Services  -  Software, ERP, Cloud & Digital Marketing in Jabalpur",
+  title: "Software Development, ERPNext, Cloud & Digital Marketing Services",
   description:
-    "Complete IT services in Jabalpur, MP: Custom Software Development, ERPNext Implementation, Mobile Apps, Cloud Infrastructure, Digital Marketing, AI/ML & Managed IT. Serving businesses Pan-India.",
+    "Custom software, web and mobile apps, ERPNext, cloud, AI and digital marketing from an India-based team working with businesses in India and abroad.",
   keywords: [
     "software development services Jabalpur",
     "ERPNext implementation Jabalpur",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "web development services Jabalpur",
     "IT services MP",
   ],
-  alternates: { canonical: "https://siddhyatechnology.in/services" },
+  alternates: { canonical: "https://www.siddhyatechnology.in/services" },
 };
 
 export default function ServicesPage() {

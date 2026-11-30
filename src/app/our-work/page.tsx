@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     "mobile app portfolio MP",
     "software case studies Jabalpur",
   ],
-  alternates: { canonical: "https://siddhyatechnology.in/our-work" },
+  alternates: { canonical: "https://www.siddhyatechnology.in/our-work" },
 };
 
 export default function OurWorkPage() {
