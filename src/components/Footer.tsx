@@ -104,9 +104,9 @@ export default function Footer() {
             </a>
             <a
               className="hover:text-white transition-colors block"
-              href="mailto:siddhyatechnology@gmail.com"
+              href="mailto:support@siddhyatechnology.in"
             >
-              siddhyatechnology@gmail.com
+              support@siddhyatechnology.in
             </a>
           </div>
         </div>

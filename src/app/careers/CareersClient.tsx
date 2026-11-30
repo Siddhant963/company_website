@@ -121,7 +121,7 @@ export default function CareersClient() {
       setApplyPosition('');
     } catch {
       setFormError(
-        'Something went wrong. Please try again or email us at siddhyatechnology@gmail.com',
+        'Something went wrong. Please try again or email us at support@siddhyatechnology.in',
       );
     } finally {
       setSubmitting(false);

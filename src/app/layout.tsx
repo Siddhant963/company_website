@@ -107,10 +107,10 @@ const organizationSchema = {
         "@type": "ContactPoint",
         contactType: "sales",
         telephone: "+91-7746942877",
-        email: "siddhyatechnology@gmail.com",
+        email: "support@siddhyatechnology.in",
         availableLanguage: ["English", "Hindi"],
       },
-      email: "siddhyatechnology@gmail.com",
+      email: "support@siddhyatechnology.in",
       address: {
         "@type": "PostalAddress",
         streetAddress: "H.No. 11, Barela",

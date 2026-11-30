@@ -79,7 +79,7 @@ const INFO_CARDS = [
   { icon: "calendar_month", label: "Founded", value: "June 2026" },
   { icon: "location_on", label: "Headquarters", value: "H.No. 11, Barela, Jabalpur, MP" },
   { icon: "call", label: "Phone", value: "+91 7746942877" },
-  { icon: "mail", label: "Email", value: "siddhyatechnology@gmail.com" },
+  { icon: "mail", label: "Email", value: "support@siddhyatechnology.in" },
 ];
 
 export default function AboutPage() {

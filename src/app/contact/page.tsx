@@ -4,7 +4,7 @@ import ContactForm from '@/components/ContactForm';
 export const metadata: Metadata = {
   title: "Contact Us | Phone & WhatsApp +91 7746942877",
   description:
-    "Contact Siddhya Technology  -  Jabalpur's leading IT company. Call +91 7746942877 or email siddhyatechnology@gmail.com for software development, ERPNext, digital marketing & cloud consultations.",
+    "Contact Siddhya Technology  -  Jabalpur's leading IT company. Call +91 7746942877 or email support@siddhyatechnology.in for software development, ERPNext, digital marketing & cloud consultations.",
   keywords: [
     "contact IT company Jabalpur",
     "software company contact Jabalpur",
@@ -128,7 +128,7 @@ export default function ContactPage() {
                       <p className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-1">
                         Email
                       </p>
-                      <p className="font-body-md text-body-md">siddhyatechnology@gmail.com</p>
+                      <p className="font-body-md text-body-md">support@siddhyatechnology.in</p>
                     </div>
                   </div>
 
